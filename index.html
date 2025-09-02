@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo de Adivinhação - BFD</title>
+</head>
+<body>
+  <h1><b>Jogo de Adivinhação</b></h1>
+  <p>Você tem 10 tentativas para adivinhar um número entre 1 e 100.</p>
+  
+  <script>
+    const numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    const tentativasMax = 10;
+    let tentativasUsadas = 0;
+    let palpites = [];
+
+    while (tentativasUsadas < tentativasMax) {
+      let palpite = prompt(`Tentativa ${tentativasUsadas + 1} de ${tentativasMax}:\nDigite um número entre 1 e 100:`);
+
+      if (palpite === null) {
+        alert("Jogo cancelado!");
+        break;
+      }
+
+      palpite = Number(palpite);
+
+      if (isNaN(palpite) || palpite < 1 || palpite > 100) {
+        alert("Por favor, digite um número válido entre 1 e 100.");
+        continue;
+      }
+
+      palpites.push(palpite);
+      tentativasUsadas++;
+
+      if (palpite === numeroSecreto) {
+        alert(`Parabéns! Você acertou o número secreto ${numeroSecreto} em ${tentativasUsadas} tentativas!`);
+        break;
+      } else if (palpite > numeroSecreto) {
+        alert("O número secreto é menor.");
+      } else {
+        alert("O número secreto é maior.");
+      }
+
+      if (tentativasUsadas === tentativasMax) {
+        alert(`Fim de jogo! O número secreto era ${numeroSecreto}.\nSeus palpites foram: ${palpites.join(", ")}`);
+      }
+    }
+
+    console.log("Histórico de palpites:", palpites);
+  </script>
+</body>
+</html>
